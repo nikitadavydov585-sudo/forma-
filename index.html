@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<title>Forma — учись программировать</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--muted:#6e6e73;--blue:#0071e3;--line:#e7e7eb;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,22px);background:#ffffffd9;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:750;letter-spacing:-1px}.logo span{color:var(--blue)}nav{display:flex;gap:26px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--blue)}
+main{max-width:1120px;margin:auto;padding:52px 24px 80px}
+.hero{text-align:center;padding:44px 0 56px}.eyebrow{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);letter-spacing:-.055em;line-height:1.04;margin:14px auto;max-width:780px}
+.hero p{color:var(--muted);font-size:18px;max-width:590px;margin:18px auto 26px}
+.btn{border:0;border-radius:999px;background:var(--blue);color:white;padding:12px 21px;font-weight:650;cursor:pointer;font-size:14px}.btn:hover{background:#0077ed}.btn.secondary{background:#e8f2ff;color:var(--blue)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:22px 0}.section-head h2{font-size:28px;letter-spacing:-.04em;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:220px;border:1px solid var(--line);background:white;border-radius:12px;padding:12px 14px;font:inherit;outline:none}.search:focus{border-color:var(--blue)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 14px;color:var(--muted);cursor:pointer}.filter.active{background:#1d1d1f;color:white;border-color:#1d1d1f}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;min-height:250px;transition:transform .2s,box-shadow .2s}.course:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0000000c}
+.course-top{display:flex;justify-content:space-between;align-items:center}.emoji{width:44px;height:44px;border-radius:13px;background:#f2f5fa;display:grid;place-items:center;font-size:22px}.tag{font-size:11px;color:var(--muted);background:#f5f5f7;padding:5px 9px;border-radius:99px}
+.course h3{font-size:20px;letter-spacing:-.03em;margin:18px 0 5px}.course p{color:var(--muted);font-size:14px;margin:0 0 18px}.meta{display:flex;gap:13px;color:var(--muted);font-size:12px;margin-top:auto;padding-bottom:15px}.course .btn{align-self:flex-start}
+.progress-wrap{background:white;border:1px solid var(--line);border-radius:20px;padding:23px;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}.progress-wrap h3{margin:0 0 4px;font-size:19px}.progress-wrap p{margin:0;color:var(--muted);font-size:14px}.progress-number{font-size:30px;font-weight:750;letter-spacing:-.04em}.bar{height:7px;background:#ececf0;border-radius:9px;overflow:hidden;margin-top:13px;max-width:440px}.bar span{display:block;width:0;height:100%;background:var(--blue);transition:width .3s}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+.modal{display:none;position:fixed;inset:0;background:#0007;z-index:10;padding:18px;align-items:center;justify-content:center}.modal.open{display:flex}.modal-box{background:white;border-radius:22px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:28px;position:relative}.close{position:absolute;right:18px;top:14px;border:0;background:#f2f2f4;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.modal-box h2{font-size:30px;letter-spacing:-.04em;margin:8px 38px 10px 0}.lesson-text{color:#555;font-size:15px}.code{background:#17191f;color:#e8edf7;border-radius:13px;padding:18px;font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap;margin:18px 0}.quiz{background:#f5f5f7;padding:18px;border-radius:14px;margin:18px 0}.answers{display:grid;gap:8px;margin-top:12px}.answer{border:1px solid var(--line);border-radius:10px;background:white;padding:11px;text-align:left;cursor:pointer}.answer.correct{border-color:#16834a;background:#eaf7ef}.answer.wrong{border-color:#d33;background:#fff0f0}.notice{font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:13px}}@media(max-width:560px){header{padding:0 18px}nav a:not(:last-child){display:none}main{padding:30px 17px 60px}.hero{padding:30px 0 42px}.grid{grid-template-columns:1fr}.progress-wrap{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="logo">forma<span>.</span></div><nav><a href="#courses">Курсы</a><a href="#progress">Мой прогресс</a><a href="#about">О платформе</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">Учись в своём темпе</div><h1>Будущее начинается<br>с первой строки кода.</h1><p>Осваивай программирование понятными уроками, практикой и небольшими победами каждый день.</p><button class="btn" data-action="scroll-courses">Выбрать курс</button></section>
+<section id="courses"><div class="section-head"><div><h2>Открой новое</h2><p>Короткие курсы — большие возможности.</p></div></div>
+<div class="tools"><input class="search" id="search" placeholder="Поиск курсов…" aria-label="Поиск курсов"><div class="filters"><button class="filter active" data-filter="Все">Все</button><button class="filter" data-filter="Начальный">Начальный</button><button class="filter" data-filter="Средний">Средний</button></div></div>
+<div class="grid" id="courseGrid">
+<article class="course" data-level="Начальный" data-search="html css веб сайты"><div class="course-top"><div class="emoji">🌐</div><span class="tag">Начальный</span></div><h3>HTML и CSS</h3><p>Создай свою первую веб-страницу и научись оформлять сайты.</p><div class="meta"><span>⏱ 45 минут</span><span>6 уроков</span></div><button class="btn" data-lesson="html">Начать курс</button></article>
+<article class="course" data-level="Начальный" data-search="javascript js интерактив основы"><div class="course-top"><div class="emoji">⚡</div><span class="tag">Начальный</span></div><h3>JavaScript</h3><p>Добавь сайтам интерактивность и познакомься с логикой кода.</p><div class="meta"><span>⏱ 60 минут</span><span>7 уроков</span></div><button class="btn" data-lesson="js">Начать курс</button></article>
+<article class="course" data-level="Начальный" data-search="python питон программирование"><div class="course-top"><div class="emoji">🐍</div><span class="tag">Начальный</span></div><h3>Python с нуля</h3><p>Переменные, условия и первые небольшие программы.</p><div class="meta"><span>⏱ 50 минут</span><span>6 уроков</span></div><button class="btn" data-lesson="python">Начать курс</button></article>
+<article class="course" data-level="Средний" data-search="git github разработка версии"><div class="course-top"><div class="emoji">🧩</div><span class="tag">Средний</span></div><h3>Git и GitHub</h3><p>Научись сохранять историю проекта и работать с кодом.</p><div class="meta"><span>⏱ 40 минут</span><span>5 уроков</span></div><button class="btn" data-lesson="git">Начать курс</button></article>
+<article class="course" data-level="Средний" data-search="базы данных sql"><div class="course-top"><div class="emoji">🗄️</div><span class="tag">Средний</span></div><h3>Основы SQL</h3><p>Разберись, как хранить, находить и менять данные.</p><div class="meta"><span>⏱ 55 минут</span><span>6 уроков</span></div><button class="btn" data-lesson="sql">Начать курс</button></article>
+<article class="course" data-level="Средний" data-search="кибербезопасность безопасность интернет"><div class="course-top"><div class="emoji">🔐</div><span class="tag">Средний</span></div><h3>Кибербезопасность</h3><p>Узнай основы цифровой безопасности и защиты аккаунтов.</p><div class="meta"><span>⏱ 35 минут</span><span>4 урока</span></div><button class="btn" data-lesson="security">Начать курс</button></article>
+</div><p id="empty" class="notice" style="display:none">Ничего не найдено. Попробуй изменить запрос.</p>
+</section>
+<section class="progress-wrap" id="progress"><div><h3>Твой учебный путь</h3><p id="progressText">Начни первый урок — здесь появится твой прогресс.</p><div class="bar"><span id="progressBar"></span></div></div><div class="progress-number" id="progressNum">0%</div></section>
+<section id="about" style="text-align:center;padding:55px 0 10px"><h2 style="font-size:28px;letter-spacing:-.04em">Учиться может каждый.</h2><p style="color:var(--muted);max-width:520px;margin:8px auto">Forma — учебный проект для тех, кто хочет разобраться в технологиях шаг за шагом. Начни с основ и двигайся дальше.</p></section>
+</main><footer>© 2026 Forma. Учись создавать.</footer>
+<div class="modal" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonTitle"><div class="modal-box"><button class="close" data-action="close-lesson" aria-label="Закрыть">×</button><div class="eyebrow">Первый урок</div><h2 id="lessonTitle">Загрузка…</h2><div id="lessonBody"></div></div></div>
+<script>
+const lessons={
+html:{title:"Твоя первая веб-страница",text:"HTML задаёт структуру страницы. Например, заголовок, абзац и кнопку можно описать специальными тегами.",code:"<h1>Привет, мир!</h1>\\n<p>Я учусь создавать сайты.</p>\\n<button>Нажми меня</button>",q:"Какой тег обычно используют для главного заголовка?",a:["<p>","<h1>","<img>"],correct:1,explain:"Верно! <h1> обозначает заголовок первого уровня."},
+js:{title:"Знакомство с JavaScript",text:"JavaScript помогает странице реагировать на действия пользователя. Начнём с переменной — именованного места для значения.",code:"let name = 'Аня';\\nconsole.log('Привет, ' + name);",q:"Какое ключевое слово часто используют для создания переменной, которую можно менять?",a:["let","style","<body>"],correct:0,explain:"Правильно! let создаёт переменную, значение которой можно изменить."},
+python:{title:"Первая команда Python",text:"Python — язык программирования с понятным синтаксисом. Функция print() выводит информацию.",code:"name = 'Мир'\\nprint('Привет,', name)",q:"Что делает функция print()?",a:["Удаляет файл","Выводит информацию","Создаёт сайт"],correct:1,explain:"Именно так: print() выводит текст или другие значения."},
+git:{title:"Зачем нужен Git?",text:"Git помогает отслеживать изменения в проекте и возвращаться к предыдущим версиям файлов.",code:"git status\\ngit add .\\ngit commit -m \"Первый коммит\"",q:"Для чего нужен Git?",a:["Для отслеживания изменений","Для рисования изображений","Для ускорения Wi-Fi"],correct:0,explain:"Верно! Git хранит историю изменений проекта."},
+sql:{title:"Что такое SQL?",text:"SQL — язык запросов к реляционным базам данных. С его помощью можно получать нужные записи.",code:"SELECT name\\nFROM students\\nWHERE active = true;",q:"Какое слово используют для выборки данных?",a:["SELECT","PAINT","OPEN"],correct:0,explain:"Правильно! SELECT выбирает данные из таблицы."},
+security:{title:"Цифровая безопасность",text:"Безопасность начинается с уникальных паролей, обновлений и осторожности с подозрительными ссылками.",code:"Хорошие привычки:\\n• уникальный пароль для каждого сервиса\\n• двухфакторная аутентификация\\n• проверка адреса сайта",q:"Что лучше использовать для важных аккаунтов?",a:["Один пароль везде","Уникальный пароль и 2FA","Отправлять пароль друзьям"],correct:1,explain:"Отлично! Уникальные пароли и 2FA помогают лучше защитить аккаунты."}
+};
+let completed=new Set();let activeFilter="Все";let current=null;
+function openLesson(id){current=id;let l=lessons[id];document.getElementById('lessonTitle').textContent=l.title;document.getElementById('lessonBody').innerHTML=`<p class="lesson-text">${l.text}</p><div class="code">${escapeHtml(l.code)}</div><div class="quiz"><strong>Проверь себя</strong><p>${l.q}</p><div class="answers">${l.a.map((a,i)=>`<button class="answer" data-answer="${i}">${escapeHtml(a)}</button>`).join('')}</div><p id="feedback" class="notice" aria-live="polite"></p></div><button id="completeBtn" class="btn secondary" data-action="complete-lesson" disabled>Отметить урок пройденным</button>`;document.getElementById('lessonModal').classList.add('open')}
+function escapeHtml(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function checkAnswer(i){let l=lessons[current],buttons=document.querySelectorAll('.answer');buttons.forEach((b,n)=>{b.disabled=true;if(n===l.correct)b.classList.add('correct');else if(n===i)b.classList.add('wrong')});document.getElementById('feedback').textContent=(i===l.correct?'✓ ':'Попробуй ещё раз: ')+l.explain;document.getElementById('completeBtn').disabled=i!==l.correct}
+function completeLesson(){completed.add(current);updateProgress();closeLesson()}
+function closeLesson(){document.getElementById('lessonModal').classList.remove('open')}
+function updateProgress(){let n=completed.size,p=Math.round(n/6*100);document.getElementById('progressNum').textContent=p+'%';document.getElementById('progressBar').style.width=p+'%';document.getElementById('progressText').textContent=n?`Пройдено курсов: ${n} из 6. Продолжай в своём темпе!`:'Начни первый урок — здесь появится твой прогресс.'}
+function filterCourses(){let q=document.getElementById('search').value.toLowerCase(),visible=0;document.querySelectorAll('.course').forEach(c=>{let ok=(activeFilter==='Все'||c.dataset.level===activeFilter)&&(c.dataset.search+' '+c.innerText).toLowerCase().includes(q);c.style.display=ok?'flex':'none';if(ok)visible++});document.getElementById('empty').style.display=visible?'none':'block'}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;filterCourses()}));
+document.getElementById('search').addEventListener('input',filterCourses);
+document.getElementById('lessonModal').addEventListener('click',e=>{if(e.target.id==='lessonModal')closeLesson()});
+document.addEventListener('click',e=>{
+  const lessonButton=e.target.closest('[data-lesson]');
+  if(lessonButton){openLesson(lessonButton.dataset.lesson);return;}
+  const answerButton=e.target.closest('[data-answer]');
+  if(answerButton){checkAnswer(Number(answerButton.dataset.answer));return;}
+  const actionButton=e.target.closest('[data-action]');
+  if(!actionButton)return;
+  if(actionButton.dataset.action==='scroll-courses')document.querySelector('#courses').scrollIntoView({behavior:'smooth'});
+  if(actionButton.dataset.action==='close-lesson')closeLesson();
+  if(actionButton.dataset.action==='complete-lesson')completeLesson();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLesson()});
+</script>
+</body></html>
